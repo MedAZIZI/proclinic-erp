@@ -1,0 +1,312 @@
+<div class="space-y-6">
+
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-3xl font-bold text-slate-900">{{ editingId ? 'Modifier le patient' : 'Créer un patient' }}</h1>
+      <p class="text-sm text-slate-500 mt-1">{{ editingId ? 'Mettez à jour les informations et le dossier médical.' : 'Saisissez les informations patient et associez-le à la ville, la profession et l\'assurance.' }}</p>
+    </div>
+
+    <button
+      (click)="cancel()"
+      class="px-4 py-2 bg-slate-700 text-white rounded-lg hover:bg-slate-800 transition"
+    >
+      ← Retour
+    </button>
+  </div>
+
+  <!-- Tabs -->
+  <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden" *ngIf="editingId">
+    <div class="w-full border-b bg-slate-50 flex">
+      <button
+        (click)="setTab('personal')"
+        class="flex-1 py-3 text-sm font-medium transition"
+        [ngClass]="activeTab === 'personal'
+          ? 'bg-white text-sky-600 border-b-2 border-sky-600'
+          : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'"
+      >
+        Informations Personnelles
+      </button>
+
+      <button
+        (click)="setTab('medical')"
+        class="flex-1 py-3 text-sm font-medium transition"
+        [ngClass]="activeTab === 'medical'
+          ? 'bg-white text-sky-600 border-b-2 border-sky-600'
+          : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'"
+      >
+        Dossier Médical
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="rounded-xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+    <p class="text-sm font-medium text-slate-700">Chargement des données patient...</p>
+    <p class="mt-1 text-xs text-slate-500">Préparation des informations, villes, professions et assurances.</p>
+  </div>
+
+  <div *ngIf="!loading" class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 p-6 space-y-6">
+
+    <div *ngIf="errorMessage" class="rounded-lg bg-red-50 border border-red-200 p-4 text-sm text-red-800">
+      {{ errorMessage }}
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <div class="rounded-lg border border-sky-100 bg-sky-50 px-4 py-3">
+        <p class="text-xs font-semibold uppercase text-sky-700">Identité</p>
+        <p class="mt-1 text-sm font-bold text-sky-950">
+          {{ patient.lastName || 'Nom' }} {{ patient.firstName || 'Prénom' }}
+        </p>
+        <p class="text-xs text-sky-700">{{ patient.cin || 'CIN non renseignée' }}</p>
+      </div>
+
+      <div class="rounded-lg border border-emerald-100 bg-emerald-50 px-4 py-3">
+        <p class="text-xs font-semibold uppercase text-emerald-700">Contact</p>
+        <p class="mt-1 text-sm font-bold text-emerald-950">{{ patient.phone || 'Téléphone non renseigné' }}</p>
+        <p class="truncate text-xs text-emerald-700">{{ patient.email || 'Email non renseigné' }}</p>
+      </div>
+
+      <div class="rounded-lg border border-violet-100 bg-violet-50 px-4 py-3">
+        <p class="text-xs font-semibold uppercase text-violet-700">Affectation</p>
+        <p class="mt-1 text-sm font-bold text-violet-950">
+          {{ selectedInsuranceName }}
+        </p>
+      </div>
+    </div>
+
+    <!-- PERSONAL INFO TAB -->
+    <div *ngIf="!editingId || activeTab === 'personal'">
+      <form (ngSubmit)="save()" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <div class="lg:col-span-2 border-b border-slate-100 pb-2">
+          <h2 class="text-sm font-semibold uppercase text-slate-600">Informations personnelles</h2>
+        </div>
+
+        <div class="space-y-4">
+          <label class="block text-sm font-medium text-slate-700">Prénom <span class="text-red-500">*</span></label>
+          <input
+            [(ngModel)]="patient.firstName"
+            name="firstName"
+            type="text"
+            placeholder="Ex: Jean"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
+            required
+          />
+        </div>
+
+        <div class="space-y-4">
+          <label class="block text-sm font-medium text-slate-700">Nom <span class="text-red-500">*</span></label>
+          <input
+            [(ngModel)]="patient.lastName"
+            name="lastName"
+            type="text"
+            placeholder="Ex: Dupont"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
+            required
+          />
+        </div>
+
+        <div class="space-y-4">
+          <label class="block text-sm font-medium text-slate-700">CIN</label>
+          <input
+            [(ngModel)]="patient.cin"
+            name="cin"
+            type="text"
+            placeholder="Ex: AB123456"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
+          />
+        </div>
+
+        <div class="space-y-4">
+          <label class="block text-sm font-medium text-slate-700">Sexe <span class="text-red-500">*</span></label>
+          <select
+            [(ngModel)]="patient.sex"
+            name="sex"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
+            required
+          >
+            <option value="M">Masculin</option>
+            <option value="F">Féminin</option>
+          </select>
+        </div>
+
+        <div class="space-y-4">
+          <label class="block text-sm font-medium text-slate-700">Date de naissance <span class="text-red-500">*</span></label>
+          <input
+            [(ngModel)]="patient.dateOfBirth"
+            name="dateOfBirth"
+            type="date"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
+            required
+          />
+        </div>
+
+        <div class="space-y-4">
+          <label class="block text-sm font-medium text-slate-700">Téléphone <span class="text-red-500">*</span></label>
+          <input
+            [(ngModel)]="patient.phone"
+            name="phone"
+            type="tel"
+            placeholder="Ex: 0612345678"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
+            required
+          />
+        </div>
+
+        <div class="lg:col-span-2 border-b border-slate-100 pb-2 pt-2">
+          <h2 class="text-sm font-semibold uppercase text-slate-600">Coordonnées et affectation</h2>
+        </div>
+
+        <div class="space-y-4 lg:col-span-2">
+          <label class="block text-sm font-medium text-slate-700">Email <span class="text-red-500">*</span></label>
+          <input
+            [(ngModel)]="patient.email"
+            name="email"
+            type="email"
+            placeholder="Ex: patient@test.com"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
+            required
+          />
+        </div>
+
+        <div class="space-y-4 lg:col-span-2">
+          <label class="block text-sm font-medium text-slate-700">Adresse <span class="text-red-500">*</span></label>
+          <textarea
+            [(ngModel)]="patient.address"
+            name="address"
+            rows="3"
+            placeholder="Ex: 123 Rue de Paris, Apt 4"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
+            required
+          ></textarea>
+        </div>
+
+        <div class="space-y-4">
+          <label class="block text-sm font-medium text-slate-700">Ville <span class="text-red-500">*</span></label>
+          <select
+            [(ngModel)]="patient.cityId"
+            name="cityId"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
+            required
+          >
+            <option [ngValue]="0">Sélectionner une ville</option>
+            <option *ngFor="let city of cities" [ngValue]="city.id">{{ city.name }}</option>
+          </select>
+        </div>
+
+        <div class="space-y-4">
+          <label class="block text-sm font-medium text-slate-700">Profession <span class="text-red-500">*</span></label>
+          <select
+            [(ngModel)]="patient.professionId"
+            name="professionId"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
+            required
+          >
+            <option [ngValue]="0">Sélectionner une profession</option>
+            <option *ngFor="let profession of professions" [ngValue]="profession.id">{{ profession.name }}</option>
+          </select>
+        </div>
+
+        <div class="space-y-4 lg:col-span-2">
+          <label class="block text-sm font-medium text-slate-700">Assurance <span class="text-red-500">*</span></label>
+          <select
+            [(ngModel)]="patient.insuranceId"
+            name="insuranceId"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
+            required
+          >
+            <option [ngValue]="0">Sélectionner une assurance</option>
+            <option *ngFor="let insurance of insurances" [ngValue]="insurance.id">{{ insurance.name }}</option>
+          </select>
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="lg:col-span-2 flex items-center justify-between gap-4 pt-4 border-t">
+          <button
+            type="button"
+            (click)="cancel()"
+            class="px-6 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 font-medium transition"
+          >
+            Annuler
+          </button>
+
+          <button
+            type="submit"
+            [disabled]="saving"
+            class="px-6 py-2 rounded-lg bg-sky-600 text-white hover:bg-sky-700 disabled:opacity-50 font-medium transition"
+          >
+            {{ saving ? 'Enregistrement...' : (editingId ? 'Mettre à jour' : 'Créer le patient') }}
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- MEDICAL INFO TAB -->
+    <div *ngIf="editingId && activeTab === 'medical'">
+      <form (ngSubmit)="save()" class="space-y-6">
+
+        <div class="space-y-4">
+          <label class="block text-sm font-medium text-slate-700">Historique Médical</label>
+          <textarea
+            [(ngModel)]="medicalRecord.medicalHistory"
+            name="medicalHistory"
+            rows="4"
+            placeholder="Ex: Asthme depuis l'enfance, appendicectomie en 2018"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
+          ></textarea>
+        </div>
+
+        <div class="space-y-4">
+          <label class="block text-sm font-medium text-slate-700">Allergies</label>
+          <textarea
+            [(ngModel)]="medicalRecord.allergies"
+            name="allergies"
+            rows="3"
+            placeholder="Ex: Pénicilline, cacahuètes"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
+          ></textarea>
+        </div>
+
+        <div class="space-y-4">
+          <label class="block text-sm font-medium text-slate-700">Groupe Sanguin</label>
+          <select
+            [(ngModel)]="medicalRecord.bloodGroup"
+            name="bloodGroup"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
+          >
+            <option value="">Sélectionner un groupe sanguin</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+          </select>
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="flex items-center justify-between gap-4 pt-6 border-t">
+          <button
+            type="button"
+            (click)="cancel()"
+            class="px-6 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 font-medium transition"
+          >
+            Annuler
+          </button>
+
+          <button
+            type="submit"
+            [disabled]="saving"
+            class="px-6 py-2 rounded-lg bg-sky-600 text-white hover:bg-sky-700 disabled:opacity-50 font-medium transition"
+          >
+            {{ saving ? 'Enregistrement...' : 'Mettre à jour le dossier médical' }}
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</div>

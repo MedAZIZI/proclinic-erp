@@ -1,0 +1,183 @@
+<div class="space-y-6">
+  <form (ngSubmit)="save()" class="flex flex-col gap-6">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <h1 class="text-3xl font-bold text-slate-900">{{ editingId ? 'Modifier Hospitalisation' : 'Nouvelle Hospitalisation' }}</h1>
+        <p class="text-sm text-slate-500 mt-1">Admission, actes medicaux et repartition de facturation</p>
+      </div>
+
+      <div class="flex gap-3">
+        <button type="button" (click)="cancel()" class="px-4 py-2 bg-white text-slate-700 rounded-lg ring-1 ring-slate-200 hover:bg-slate-50">
+          Annuler
+        </button>
+        <button type="submit" class="px-4 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-700">
+          Enregistrer
+        </button>
+      </div>
+    </div>
+
+  <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
+    <div class="border-b border-slate-200 bg-slate-50">
+      <div class="grid grid-cols-2 md:grid-cols-4">
+        <button
+          type="button"
+          (click)="setTab('administrative')"
+          class="py-3 text-sm font-medium transition"
+          [ngClass]="activeTab === 'administrative' ? 'bg-white text-sky-600 border-b-2 border-sky-600' : 'text-slate-600 hover:bg-slate-100'"
+        >
+          Administratif
+        </button>
+        <button
+          type="button"
+          (click)="setTab('medical')"
+          class="py-3 text-sm font-medium transition"
+          [ngClass]="activeTab === 'medical' ? 'bg-white text-sky-600 border-b-2 border-sky-600' : 'text-slate-600 hover:bg-slate-100'"
+        >
+          Medical
+        </button>
+        <button
+          type="button"
+          (click)="setTab('acts')"
+          class="py-3 text-sm font-medium transition"
+          [ngClass]="activeTab === 'acts' ? 'bg-white text-sky-600 border-b-2 border-sky-600' : 'text-slate-600 hover:bg-slate-100'"
+        >
+          Actes
+        </button>
+        <button
+          type="button"
+          (click)="setTab('billing')"
+          class="py-3 text-sm font-medium transition"
+          [ngClass]="activeTab === 'billing' ? 'bg-white text-sky-600 border-b-2 border-sky-600' : 'text-slate-600 hover:bg-slate-100'"
+        >
+          Facturation
+        </button>
+      </div>
+    </div>
+
+    <div class="p-5">
+      <div *ngIf="activeTab === 'administrative'" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        <label *ngIf="!isPatientLocked" class="space-y-1">
+          <span class="text-xs font-medium text-slate-500">Patient</span>
+          <select name="patientId" [(ngModel)]="hospitalization.patientId" required class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-white focus:ring-2 focus:ring-sky-500">
+            <option [ngValue]="undefined" disabled>Selectionner un patient</option>
+            <option *ngFor="let patient of patients" [ngValue]="patient.id">{{ patient.name }}</option>
+          </select>
+        </label>
+
+        <div *ngIf="isPatientLocked" class="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
+          <span class="text-xs font-medium text-slate-500">Patient</span>
+          <p class="mt-1 text-sm font-semibold text-slate-900">
+            {{ selectedPatientName }}
+          </p>
+          <p class="text-xs text-slate-500">
+            {{ selectedPatientInsurance }}
+          </p>
+        </div>
+
+        <label class="space-y-1">
+          <span class="text-xs font-medium text-slate-500">Chambre</span>
+          <select name="roomNumber" [(ngModel)]="hospitalization.roomNumber" class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-white focus:ring-2 focus:ring-sky-500">
+            <option *ngFor="let room of rooms">{{ room }}</option>
+          </select>
+        </label>
+
+        <label class="space-y-1">
+          <span class="text-xs font-medium text-slate-500">Statut</span>
+          <select name="status" [(ngModel)]="hospitalization.status" class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-white focus:ring-2 focus:ring-sky-500">
+            <option>Planifiee</option>
+            <option>En cours</option>
+            <option>Sortie</option>
+            <option>Annulee</option>
+          </select>
+        </label>
+
+        <label class="space-y-1">
+          <span class="text-xs font-medium text-slate-500">Date entree</span>
+          <input name="admissionDate" [(ngModel)]="hospitalization.admissionDate" type="date" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-sky-500" />
+        </label>
+
+        <label class="space-y-1">
+          <span class="text-xs font-medium text-slate-500">Date sortie</span>
+          <input name="dischargeDate" [(ngModel)]="hospitalization.dischargeDate" type="date" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-sky-500" />
+        </label>
+      </div>
+
+      <div *ngIf="activeTab === 'medical'" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <label class="space-y-1">
+          <span class="text-xs font-medium text-slate-500">Jours soins intensifs</span>
+          <input name="intensiveCareDays" [(ngModel)]="hospitalization.intensiveCareDays" type="number" min="0" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-sky-500" />
+        </label>
+        <label class="space-y-1">
+          <span class="text-xs font-medium text-slate-500">Jours reanimation</span>
+          <input name="reanimationDays" [(ngModel)]="hospitalization.reanimationDays" type="number" min="0" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-sky-500" />
+        </label>
+        <label class="space-y-1">
+          <span class="text-xs font-medium text-slate-500">Jours couveuse</span>
+          <input name="incubatorDays" [(ngModel)]="hospitalization.incubatorDays" type="number" min="0" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-sky-500" />
+        </label>
+        <label class="md:col-span-3 space-y-1">
+          <span class="text-xs font-medium text-slate-500">Observations</span>
+          <textarea name="observations" [(ngModel)]="hospitalization.observations" rows="4" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-sky-500"></textarea>
+        </label>
+      </div>
+
+      <div *ngIf="activeTab === 'acts'" class="space-y-4">
+        <div class="flex justify-end">
+          <button type="button" (click)="addAct()" class="px-4 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-700">+ Ajouter acte</button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-sm divide-y divide-slate-200">
+            <thead class="bg-slate-50 text-xs uppercase text-slate-500">
+              <tr>
+                <th class="px-3 py-3 text-left">Acte</th>
+                <th class="px-3 py-3 text-left">Code AMO</th>
+                <th class="px-3 py-3 text-left">Cotation</th>
+                <th class="px-3 py-3 text-left">Quantite</th>
+                <th class="px-3 py-3 text-right">Total</th>
+                <th class="px-3 py-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr *ngFor="let act of acts">
+                <td class="px-3 py-3">
+                  <select name="actName-{{ act.id }}" [(ngModel)]="act.actName" (change)="onActSelected(act, $any($event.target).value)" class="w-full border rounded-lg px-3 py-2">
+                    <option value="">-- Choisir acte --</option>
+                    <option *ngFor="let opt of actsCatalog" [value]="opt.actName">{{ opt.actName }}</option>
+                  </select>
+                </td>
+                <td class="px-3 py-3"><input name="amoCode-{{ act.id }}" [(ngModel)]="act.amoCode" class="w-full border rounded-lg px-3 py-2" /></td>
+                <td class="px-3 py-3"><input name="quotation-{{ act.id }}" [(ngModel)]="act.quotation" (ngModelChange)="updateActTotal(act)" type="number" class="w-28 border rounded-lg px-3 py-2" /></td>
+                <td class="px-3 py-3"><input name="quantity-{{ act.id }}" [(ngModel)]="act.quantity" (ngModelChange)="updateActTotal(act)" type="number" class="w-24 border rounded-lg px-3 py-2" /></td>
+                <td class="px-3 py-3 text-right font-semibold text-slate-900">{{ formatAmount(act.total) }}</td>
+                <td class="px-3 py-3 text-right">
+                  <button type="button" (click)="removeAct(act.id)" class="px-3 py-2 bg-red-50 text-red-600 rounded-lg hover:bg-red-100">Suppr.</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div *ngIf="activeTab === 'billing'" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div class="rounded-xl bg-slate-50 p-4">
+          <p class="text-xs uppercase text-slate-500">Montant hospitalisation</p>
+          <p class="text-2xl font-bold text-slate-900 mt-2">{{ formatAmount(hospitalizationAmount) }}</p>
+        </div>
+        <div class="rounded-xl bg-sky-50 p-4">
+          <p class="text-xs uppercase text-sky-700">Montant mutuelle</p>
+          <p class="text-2xl font-bold text-sky-700 mt-2">{{ formatAmount(insuranceAmount) }}</p>
+        </div>
+        <div class="rounded-xl bg-amber-50 p-4">
+          <p class="text-xs uppercase text-amber-700">Montant adherent</p>
+          <p class="text-2xl font-bold text-amber-700 mt-2">{{ formatAmount(patientAmount) }}</p>
+        </div>
+        <label class="rounded-xl bg-emerald-50 p-4 space-y-2">
+          <span class="text-xs uppercase text-emerald-700">Complementaire</span>
+          <input name="additionalAmount" [(ngModel)]="hospitalization.additionalAmount" type="number" min="0" class="w-full border rounded-lg px-3 py-2 bg-white" />
+        </label>
+      </div>
+    </div>
+  </div>
+  </form>
+</div>

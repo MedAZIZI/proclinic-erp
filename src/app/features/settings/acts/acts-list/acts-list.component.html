@@ -1,0 +1,229 @@
+<div class="space-y-6">
+
+  <!-- HEADER -->
+  <div class="flex justify-between items-center">
+
+    <div>
+      <h1 class="text-2xl font-bold text-slate-900">Actes Médicaux</h1>
+      <p class="text-sm text-slate-500">Gestion des actes médicaux</p>
+    </div>
+
+    <button
+      (click)="openCreateModal()"
+      class="flex items-center gap-2 px-4 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-700 transition shadow-sm"
+    >
+      <span>＋</span>
+      Nouveau acte
+    </button>
+
+  </div>
+
+  <!-- SEARCH BAR -->
+  <div class="bg-white p-4 rounded-xl shadow-sm ring-1 ring-slate-200">
+
+    <input
+      [(ngModel)]="search"
+      placeholder="Rechercher un acte (code, nom, catégorie...)"
+      class="w-full border border-slate-200 px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500"
+    />
+
+  </div>
+
+  <!-- TABLE -->
+  <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
+
+    <table class="w-full text-sm">
+
+      <!-- HEADER -->
+      <thead class="bg-slate-50 text-slate-600 text-xs uppercase">
+        <tr>
+          <th class="p-4 text-left">Code</th>
+          <th class="p-4 text-left">Nom</th>
+          <th class="p-4 text-left">Catégorie</th>
+          <th class="p-4 text-left">Statut</th>
+          <th class="p-4 text-right">Actions</th>
+        </tr>
+      </thead>
+
+      <!-- BODY -->
+      <tbody>
+
+        <tr
+          *ngFor="let a of paginatedActs"
+          class="border-b hover:bg-slate-50 transition"
+        >
+
+          <td class="p-4 font-medium text-slate-700">{{ a.code }}</td>
+
+          <td class="p-4">{{ a.name }}</td>
+
+          <td class="p-4">
+            <span class="px-2 py-1 bg-slate-100 text-slate-600 rounded-full text-xs">
+              {{ a.category }}
+            </span>
+          </td>
+
+          <td class="p-4">
+            <span
+              class="px-2 py-1 text-xs rounded-full"
+              [ngClass]="a.status === 'Actif'
+                ? 'bg-green-100 text-green-700'
+                : 'bg-red-100 text-red-700'"
+            >
+              {{ a.status }}
+            </span>
+          </td>
+
+          <!-- ACTIONS RIGHT -->
+          <td class="p-4">
+  <div class="flex justify-end gap-2">
+
+    <button
+      (click)="openEditModal(a)"
+      title="Modifier"
+      class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-amber-600 bg-white
+             hover:bg-amber-50 hover:border-amber-200 hover:text-amber-700
+             transition-all duration-200 shadow-sm hover:shadow-md text-xs font-medium"
+    >
+      ✏️ <span>Modifier</span>
+    </button>
+
+    <button
+      (click)="deleteAct(a.id)"
+      title="Supprimer"
+      class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-red-600 bg-white
+             hover:bg-red-50 hover:border-red-200 hover:text-red-700
+             transition-all duration-200 shadow-sm hover:shadow-md text-xs font-medium"
+    >
+      🗑️ <span>Supprimer</span>
+    </button>
+
+  </div>
+</td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <!-- PAGINATION -->
+  <div class="flex justify-between items-center text-sm">
+
+    <div class="text-slate-500">
+      Page {{ page }} / {{ totalPages }}
+    </div>
+
+    <div class="flex gap-2">
+
+      <button
+        (click)="prevPage()"
+        class="px-3 py-1 rounded bg-slate-100 hover:bg-slate-200"
+      >
+        ←
+      </button>
+
+      <button
+        (click)="nextPage()"
+        class="px-3 py-1 rounded bg-slate-100 hover:bg-slate-200"
+      >
+        →
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- MODAL -->
+<!-- MODAL -->
+<div
+  *ngIf="showModal"
+  class="fixed inset-0 bg-black/40 flex items-center justify-center z-50"
+>
+
+  <div class="bg-white w-[520px] rounded-xl shadow-xl p-6 space-y-5">
+
+    <!-- TITLE -->
+    <h2 class="text-xl font-bold text-slate-800">
+      {{ isEditMode ? 'Modifier Acte' : 'Ajouter Acte' }}
+    </h2>
+
+    <!-- FORM GRID -->
+    <div class="grid grid-cols-2 gap-4">
+
+      <!-- CODE -->
+      <div class="col-span-2">
+        <label class="text-xs text-slate-500">Code</label>
+        <input
+          [(ngModel)]="selectedAct.code"
+          class="w-full mt-1 border border-slate-200 rounded-lg px-3 py-2
+                 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+          placeholder="Ex: ACT-001"
+        />
+      </div>
+
+      <!-- NAME -->
+      <div class="col-span-2">
+        <label class="text-xs text-slate-500">Nom de l’acte</label>
+        <input
+          [(ngModel)]="selectedAct.name"
+          class="w-full mt-1 border border-slate-200 rounded-lg px-3 py-2
+                 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+          placeholder="Consultation générale"
+        />
+      </div>
+
+      <!-- CATEGORY -->
+      <div class="col-span-2">
+        <label class="text-xs text-slate-500">Catégorie</label>
+        <input
+          [(ngModel)]="selectedAct.category"
+          class="w-full mt-1 border border-slate-200 rounded-lg px-3 py-2
+                 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+          placeholder="Consultation / Imagerie..."
+        />
+      </div>
+
+      <!-- STATUS -->
+      <div class="col-span-2">
+        <label class="text-xs text-slate-500">Statut</label>
+        <select
+          [(ngModel)]="selectedAct.status"
+          class="w-full mt-1 border border-slate-200 rounded-lg px-3 py-2
+                 focus:ring-2 focus:ring-sky-500 focus:outline-none"
+        >
+          <option>Actif</option>
+          <option>Inactif</option>
+        </select>
+      </div>
+
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="flex justify-end gap-2 pt-4">
+
+      <button
+        (click)="closeModal()"
+        class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200"
+      >
+        Annuler
+      </button>
+
+      <button
+        (click)="saveAct()"
+        class="px-4 py-2 rounded-lg bg-sky-600 text-white hover:bg-sky-700"
+      >
+        Enregistrer
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+

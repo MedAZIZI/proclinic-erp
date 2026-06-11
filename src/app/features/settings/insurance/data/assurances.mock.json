@@ -1,0 +1,60 @@
+[
+  { "id": 1, "name": "Wafa Assurance", "matricule": "WA-001", "affiliation": "Attijariwafa Bank", "type": "Privé", "status": "Active" },
+  { "id": 2, "name": "AXA Assurance Maroc", "matricule": "AXA-002", "affiliation": "AXA Group", "type": "Privé", "status": "Active" },
+  { "id": 3, "name": "RMA", "matricule": "RMA-003", "affiliation": "FinanceCom", "type": "Privé", "status": "Active" },
+  { "id": 4, "name": "AtlantaSanad", "matricule": "AS-004", "affiliation": "Holmarcom", "type": "Privé", "status": "Active" },
+  { "id": 5, "name": "Sanlam Maroc", "matricule": "SL-005", "affiliation": "Sanlam Group", "type": "Privé", "status": "Active" },
+  { "id": 6, "name": "Allianz Maroc", "matricule": "AL-006", "affiliation": "Allianz", "type": "Privé", "status": "Active" },
+  { "id": 7, "name": "MCMA", "matricule": "MC-007", "affiliation": "Mutuelle", "type": "Mutuelle", "status": "Active" },
+  { "id": 8, "name": "Mutuelle Taamine Chaabi", "matricule": "MTC-008", "affiliation": "BCP", "type": "Mutuelle", "status": "Active" },
+  { "id": 9, "name": "La Marocaine Vie", "matricule": "LMV-009", "affiliation": "BMCE", "type": "Privé", "status": "Active" },
+  { "id": 10, "name": "MAMDA", "matricule": "MM-010", "affiliation": "Agricole", "type": "Mutuelle", "status": "Active" },
+
+  { "id": 11, "name": "CNSS (AMO)", "matricule": "CNSS-011", "affiliation": "État Maroc", "type": "Public", "status": "Active" },
+  { "id": 12, "name": "CNOPS", "matricule": "CNOPS-012", "affiliation": "Fonction publique", "type": "Public", "status": "Active" },
+  { "id": 13, "name": "Tawuniya Takaful", "matricule": "TK-013", "affiliation": "Takaful Maroc", "type": "Privé", "status": "Active" },
+  { "id": 14, "name": "Wafa Takaful", "matricule": "WT-014", "affiliation": "Attijariwafa", "type": "Privé", "status": "Active" },
+  { "id": 15, "name": "Al Maghribia Takaful", "matricule": "MT-015", "affiliation": "Takaful", "type": "Privé", "status": "Active" },
+
+  { "id": 16, "name": "RMA Assistance", "matricule": "RMA-016", "affiliation": "RMA Group", "type": "Privé", "status": "Active" },
+  { "id": 17, "name": "AXA Assistance", "matricule": "AXA-017", "affiliation": "AXA", "type": "Privé", "status": "Active" },
+  { "id": 18, "name": "Atlanta Assurances Vie", "matricule": "ASV-018", "affiliation": "AtlantaSanad", "type": "Privé", "status": "Active" },
+  { "id": 19, "name": "Sanlam Vie", "matricule": "SLV-019", "affiliation": "Sanlam", "type": "Privé", "status": "Active" },
+  { "id": 20, "name": "Allianz Vie", "matricule": "ALV-020", "affiliation": "Allianz", "type": "Privé", "status": "Active" },
+
+  { "id": 21, "name": "Saham Assurance (ex Sanlam)", "matricule": "SH-021", "affiliation": "Sanlam", "type": "Privé", "status": "Inactive" },
+  { "id": 22, "name": "Alpha Assurance", "matricule": "AA-022", "affiliation": "Casablanca", "type": "Privé", "status": "Active" },
+  { "id": 23, "name": "Espace Assurance", "matricule": "EA-023", "affiliation": "Casablanca", "type": "Privé", "status": "Active" },
+  { "id": 24, "name": "Ask Assurance", "matricule": "ASK-024", "affiliation": "Casablanca", "type": "Privé", "status": "Active" },
+  { "id": 25, "name": "Capitalys Assurance", "matricule": "CAP-025", "affiliation": "Casablanca", "type": "Privé", "status": "Active" },
+
+  { "id": 26, "name": "Assurance Saham Life", "matricule": "SLF-026", "affiliation": "Sanlam", "type": "Privé", "status": "Active" },
+  { "id": 27, "name": "Assurance Al Akhdar", "matricule": "AAK-027", "affiliation": "Rural", "type": "Mutuelle", "status": "Active" },
+  { "id": 28, "name": "Assurance Al Omrane", "matricule": "AOM-028", "affiliation": "Public", "type": "Public", "status": "Active" },
+  { "id": 29, "name": "Assurance Chaabi", "matricule": "CHB-029", "affiliation": "BCP", "type": "Mutuelle", "status": "Active" },
+  { "id": 30, "name": "Assurance Banque Populaire", "matricule": "BP-030", "affiliation": "BCP", "type": "Mutuelle", "status": "Active" },
+
+  { "id": 31, "name": "Assurance Crédit du Maroc", "matricule": "CDM-031", "affiliation": "CDM", "type": "Privé", "status": "Active" },
+  { "id": 32, "name": "Assurance CIH", "matricule": "CIH-032", "affiliation": "CIH Bank", "type": "Privé", "status": "Active" },
+  { "id": 33, "name": "Assurance BMCE", "matricule": "BMCE-033", "affiliation": "Bank of Africa", "type": "Privé", "status": "Active" },
+  { "id": 34, "name": "Assurance BMCI", "matricule": "BMCI-034", "affiliation": "BNP Paribas", "type": "Privé", "status": "Active" },
+  { "id": 35, "name": "Assurance SGMB", "matricule": "SGMB-035", "affiliation": "Société Générale", "type": "Privé", "status": "Active" },
+
+  { "id": 36, "name": "Assurance Saham Auto", "matricule": "SA-036", "affiliation": "Sanlam", "type": "Privé", "status": "Active" },
+  { "id": 37, "name": "Assurance Auto Wafa", "matricule": "AW-037", "affiliation": "Wafa", "type": "Privé", "status": "Active" },
+  { "id": 38, "name": "Assurance Santé CNSS+", "matricule": "CNSSP-038", "affiliation": "État Maroc", "type": "Public", "status": "Active" },
+  { "id": 39, "name": "Assurance CNOPS+ Privé", "matricule": "CNOPSP-039", "affiliation": "Fonction publique", "type": "Public", "status": "Active" },
+  { "id": 40, "name": "Assurance Étudiant Maroc", "matricule": "ETU-040", "affiliation": "État Maroc", "type": "Public", "status": "Active" },
+
+  { "id": 41, "name": "Assurance Santé Atlas", "matricule": "AT-041", "affiliation": "Casablanca", "type": "Privé", "status": "Active" },
+  { "id": 42, "name": "Assurance Médicale RMA+", "matricule": "RMAP-042", "affiliation": "RMA", "type": "Privé", "status": "Active" },
+  { "id": 43, "name": "Assurance Hospitalisation Plus", "matricule": "HP-043", "affiliation": "Casablanca", "type": "Privé", "status": "Active" },
+  { "id": 44, "name": "Assurance Internationale Maroc", "matricule": "IM-044", "affiliation": "Global", "type": "Privé", "status": "Active" },
+  { "id": 45, "name": "Assurance Expat Maroc", "matricule": "EXP-045", "affiliation": "International", "type": "Privé", "status": "Active" },
+
+  { "id": 46, "name": "Assurance Voyage Maroc", "matricule": "VOY-046", "affiliation": "Tourisme", "type": "Privé", "status": "Active" },
+  { "id": 47, "name": "Assurance Accident Travail", "matricule": "ATW-047", "affiliation": "État Maroc", "type": "Public", "status": "Active" },
+  { "id": 48, "name": "Assurance Retraite Maroc", "matricule": "RET-048", "affiliation": "CNSS", "type": "Public", "status": "Active" },
+  { "id": 49, "name": "Assurance Famille Maroc", "matricule": "FAM-049", "affiliation": "Mutuelle", "type": "Mutuelle", "status": "Active" },
+  { "id": 50, "name": "Assurance Premium Santé Maroc", "matricule": "PSM-050", "affiliation": "Privé", "type": "Privé", "status": "Active" }
+]

@@ -1,0 +1,7 @@
+.tab {
+  @apply px-3 py-1 rounded-lg text-sm text-slate-600 hover:bg-slate-200;
+}
+
+.tab.active {
+  @apply bg-sky-600 text-white;
+}

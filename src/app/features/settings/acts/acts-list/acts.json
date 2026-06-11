@@ -1,0 +1,60 @@
+[
+  { "id": 1, "code": "ACT-001", "name": "Consultation Générale", "category": "Consultation", "price": 150, "reimbursement": 70, "status": "Actif" },
+  { "id": 2, "code": "ACT-002", "name": "Radiographie Thoracique", "category": "Imagerie", "price": 320, "reimbursement": 80, "status": "Actif" },
+  { "id": 3, "code": "ACT-003", "name": "IRM Cérébrale", "category": "Imagerie", "price": 1200, "reimbursement": 90, "status": "Actif" },
+  { "id": 4, "code": "ACT-004", "name": "Scanner Abdominal", "category": "Imagerie", "price": 950, "reimbursement": 85, "status": "Actif" },
+  { "id": 5, "code": "ACT-005", "name": "Électrocardiogramme", "category": "Cardiologie", "price": 250, "reimbursement": 75, "status": "Actif" },
+  { "id": 6, "code": "ACT-006", "name": "Échographie Générale", "category": "Imagerie", "price": 400, "reimbursement": 80, "status": "Actif" },
+  { "id": 7, "code": "ACT-007", "name": "Prise de Sang", "category": "Laboratoire", "price": 120, "reimbursement": 70, "status": "Actif" },
+  { "id": 8, "code": "ACT-008", "name": "Bilan Sanguin Complet", "category": "Laboratoire", "price": 180, "reimbursement": 70, "status": "Actif" },
+  { "id": 9, "code": "ACT-009", "name": "Consultation Cardiologie", "category": "Consultation", "price": 300, "reimbursement": 75, "status": "Actif" },
+  { "id": 10, "code": "ACT-010", "name": "Consultation Pédiatrique", "category": "Consultation", "price": 180, "reimbursement": 70, "status": "Actif" },
+
+  { "id": 11, "code": "ACT-011", "name": "Consultation Dermatologie", "category": "Consultation", "price": 220, "reimbursement": 70, "status": "Actif" },
+  { "id": 12, "code": "ACT-012", "name": "Consultation ORL", "category": "Consultation", "price": 200, "reimbursement": 70, "status": "Actif" },
+  { "id": 13, "code": "ACT-013", "name": "Consultation Ophtalmologie", "category": "Consultation", "price": 230, "reimbursement": 70, "status": "Actif" },
+  { "id": 14, "code": "ACT-014", "name": "Vaccination Grippe", "category": "Prévention", "price": 100, "reimbursement": 60, "status": "Actif" },
+  { "id": 15, "code": "ACT-015", "name": "Vaccination COVID", "category": "Prévention", "price": 120, "reimbursement": 60, "status": "Actif" },
+
+  { "id": 16, "code": "ACT-016", "name": "Suture Simple", "category": "Chirurgie", "price": 350, "reimbursement": 80, "status": "Actif" },
+  { "id": 17, "code": "ACT-017", "name": "Petite Chirurgie", "category": "Chirurgie", "price": 800, "reimbursement": 85, "status": "Actif" },
+  { "id": 18, "code": "ACT-018", "name": "Chirurgie Ambulatoire", "category": "Chirurgie", "price": 1500, "reimbursement": 90, "status": "Actif" },
+  { "id": 19, "code": "ACT-019", "name": "Dialyse", "category": "Néphrologie", "price": 600, "reimbursement": 90, "status": "Actif" },
+  { "id": 20, "code": "ACT-020", "name": "Consultation Néphrologie", "category": "Consultation", "price": 280, "reimbursement": 75, "status": "Actif" },
+
+  { "id": 21, "code": "ACT-021", "name": "Scanner Thoracique", "category": "Imagerie", "price": 1000, "reimbursement": 85, "status": "Actif" },
+  { "id": 22, "code": "ACT-022", "name": "IRM Lombaire", "category": "Imagerie", "price": 1100, "reimbursement": 90, "status": "Actif" },
+  { "id": 23, "code": "ACT-023", "name": "Échographie Cardiaque", "category": "Cardiologie", "price": 450, "reimbursement": 80, "status": "Actif" },
+  { "id": 24, "code": "ACT-024", "name": "Holter ECG", "category": "Cardiologie", "price": 500, "reimbursement": 80, "status": "Actif" },
+  { "id": 25, "code": "ACT-025", "name": "Test d'effort", "category": "Cardiologie", "price": 600, "reimbursement": 85, "status": "Actif" },
+
+  { "id": 26, "code": "ACT-026", "name": "Analyse Urinaire", "category": "Laboratoire", "price": 90, "reimbursement": 60, "status": "Actif" },
+  { "id": 27, "code": "ACT-027", "name": "Test COVID PCR", "category": "Laboratoire", "price": 250, "reimbursement": 70, "status": "Actif" },
+  { "id": 28, "code": "ACT-028", "name": "Test VIH", "category": "Laboratoire", "price": 300, "reimbursement": 75, "status": "Actif" },
+  { "id": 29, "code": "ACT-029", "name": "Bilan Hépatique", "category": "Laboratoire", "price": 200, "reimbursement": 70, "status": "Actif" },
+  { "id": 30, "code": "ACT-030", "name": "Bilan Rénal", "category": "Laboratoire", "price": 210, "reimbursement": 70, "status": "Actif" },
+
+  { "id": 31, "code": "ACT-031", "name": "Kinésithérapie", "category": "Rééducation", "price": 150, "reimbursement": 60, "status": "Actif" },
+  { "id": 32, "code": "ACT-032", "name": "Rééducation Post-AVC", "category": "Rééducation", "price": 400, "reimbursement": 80, "status": "Actif" },
+  { "id": 33, "code": "ACT-033", "name": "Orthophonie", "category": "Rééducation", "price": 200, "reimbursement": 70, "status": "Actif" },
+  { "id": 34, "code": "ACT-034", "name": "Psychothérapie", "category": "Psychiatrie", "price": 300, "reimbursement": 70, "status": "Actif" },
+  { "id": 35, "code": "ACT-035", "name": "Consultation Psychiatrique", "category": "Psychiatrie", "price": 350, "reimbursement": 75, "status": "Actif" },
+
+  { "id": 36, "code": "ACT-036", "name": "Endoscopie", "category": "Chirurgie", "price": 900, "reimbursement": 85, "status": "Actif" },
+  { "id": 37, "code": "ACT-037", "name": "Coloscopie", "category": "Chirurgie", "price": 1200, "reimbursement": 90, "status": "Actif" },
+  { "id": 38, "code": "ACT-038", "name": "Gastroscopie", "category": "Chirurgie", "price": 1100, "reimbursement": 90, "status": "Actif" },
+  { "id": 39, "code": "ACT-039", "name": "Consultation Gastro-entérologie", "category": "Consultation", "price": 280, "reimbursement": 75, "status": "Actif" },
+  { "id": 40, "code": "ACT-040", "name": "Consultation Neurologie", "category": "Consultation", "price": 320, "reimbursement": 80, "status": "Actif" },
+
+  { "id": 41, "code": "ACT-041", "name": "EEG", "category": "Neurologie", "price": 400, "reimbursement": 80, "status": "Actif" },
+  { "id": 42, "code": "ACT-042", "name": "EMG", "category": "Neurologie", "price": 450, "reimbursement": 80, "status": "Actif" },
+  { "id": 43, "code": "ACT-043", "name": "Consultation Gynécologie", "category": "Consultation", "price": 250, "reimbursement": 75, "status": "Actif" },
+  { "id": 44, "code": "ACT-044", "name": "Échographie Gynécologique", "category": "Imagerie", "price": 350, "reimbursement": 80, "status": "Actif" },
+  { "id": 45, "code": "ACT-045", "name": "Accouchement", "category": "Obstétrique", "price": 2500, "reimbursement": 95, "status": "Actif" },
+
+  { "id": 46, "code": "ACT-046", "name": "Césarienne", "category": "Chirurgie", "price": 5000, "reimbursement": 95, "status": "Actif" },
+  { "id": 47, "code": "ACT-047", "name": "Consultation Urgence", "category": "Urgence", "price": 200, "reimbursement": 70, "status": "Actif" },
+  { "id": 48, "code": "ACT-048", "name": "Soins Infirmiers", "category": "Soins", "price": 100, "reimbursement": 60, "status": "Actif" },
+  { "id": 49, "code": "ACT-049", "name": "Perfusion", "category": "Soins", "price": 120, "reimbursement": 60, "status": "Actif" },
+  { "id": 50, "code": "ACT-050", "name": "Injection", "category": "Soins", "price": 80, "reimbursement": 60, "status": "Actif" }
+]

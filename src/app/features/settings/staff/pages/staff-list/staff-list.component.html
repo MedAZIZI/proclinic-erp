@@ -1,0 +1,347 @@
+<div class="space-y-6">
+
+  <!-- HEADER -->
+  <div class="flex justify-between items-center">
+
+    <div>
+      <h1 class="text-2xl font-bold text-slate-900">Staff Medical</h1>
+      <p class="text-sm text-slate-500">Gestion du personnel de la clinique</p>
+    </div>
+
+    <button
+      (click)="openCreateModal()"
+      class="flex items-center gap-2 px-4 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-700 transition"
+    >
+      + Ajouter
+    </button>
+
+  </div>
+
+  <!-- FILTERS -->
+  <div class="bg-white p-4 rounded-xl shadow-sm ring-1 ring-slate-200 space-y-3">
+
+    <div class="flex gap-3">
+      <input
+        [(ngModel)]="search"
+        placeholder="Rechercher staff..."
+        class="w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500"
+      />
+
+      <select
+        [(ngModel)]="roleFilter"
+        class="border px-3 py-2 rounded-lg"
+      >
+        <option value="">Tous roles</option>
+        <option>Doctor</option>
+        <option>Nurse</option>
+        <option>Admin</option>
+        <option>Secretary</option>
+      </select>
+    </div>
+
+    <div
+      *ngIf="errorMessage"
+      class="flex items-center justify-between gap-3 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700"
+    >
+      <span>{{ errorMessage }}</span>
+      <button (click)="loadStaff()" class="font-semibold hover:text-red-900">
+        Reessayer
+      </button>
+    </div>
+
+  </div>
+
+  <!-- TABLE -->
+  <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
+
+    <table class="w-full text-sm">
+
+      <thead class="bg-slate-50 text-slate-600 text-xs uppercase">
+        <tr>
+          <th class="p-4 text-left">Nom</th>
+          <th class="p-4 text-left">Role</th>
+          <th class="p-4 text-left">Specialite</th>
+          <th class="p-4 text-left">Contact</th>
+          <th class="p-4 text-left">User ID</th>
+          <th class="p-4 text-left">Statut</th>
+          <th class="p-4 text-right">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngIf="loading">
+          <td colspan="7" class="p-6 text-center text-slate-500">
+            Chargement du staff...
+          </td>
+        </tr>
+
+        <tr
+          *ngFor="let s of paginatedStaff"
+          class="border-b hover:bg-slate-50 transition"
+        >
+
+          <td class="p-4 font-medium text-slate-800">
+            {{ s.firstName }} {{ s.lastName }}
+          </td>
+
+          <td class="p-4">
+            <span class="px-2 py-1 text-xs rounded-full bg-slate-100 text-slate-700">
+              {{ s.role || '-' }}
+            </span>
+          </td>
+
+          <td class="p-4 text-slate-600">
+            {{ s.specialty || '-' }}
+          </td>
+
+          <td class="p-4 text-slate-600">
+            <div>{{ s.phone }}</div>
+            <div class="text-xs text-slate-400">{{ s.email }}</div>
+          </td>
+
+          <td class="p-4 text-slate-600">
+            {{ s.userId || '-' }}
+          </td>
+
+          <td class="p-4">
+            <span
+              class="px-2 py-1 text-xs rounded-full"
+              [ngClass]="s.status === 'Active'
+                ? 'bg-green-100 text-green-700'
+                : 'bg-red-100 text-red-700'"
+            >
+              {{ s.status }}
+            </span>
+          </td>
+
+          <td class="p-4">
+  <div class="flex justify-end gap-2">
+
+    <button
+      (click)="openEditModal(s)"
+      [disabled]="deletingId === s.id"
+      title="Modifier"
+      class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-amber-600 bg-white
+             hover:bg-amber-50 hover:border-amber-200 hover:text-amber-700
+             disabled:opacity-50 disabled:cursor-not-allowed
+             transition-all duration-200 shadow-sm hover:shadow-md text-xs font-medium"
+    >
+      ✏️ <span>Modifier</span>
+    </button>
+
+    <button
+      (click)="openDeleteConfirm(s)"
+      [disabled]="deletingId === s.id"
+      title="Supprimer"
+      class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-red-600 bg-white
+             hover:bg-red-50 hover:border-red-200 hover:text-red-700
+             disabled:opacity-50 disabled:cursor-not-allowed
+             transition-all duration-200 shadow-sm hover:shadow-md text-xs font-medium"
+    >
+      🗑️ <span>Supprimer</span>
+    </button>
+
+  </div>
+</td>
+
+        </tr>
+
+        <tr *ngIf="!loading && paginatedStaff.length === 0">
+          <td colspan="7" class="p-6 text-center text-slate-500">
+            Aucun membre du staff trouve.
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <!-- PAGINATION -->
+  <div class="flex justify-between items-center text-sm">
+
+    <div class="text-slate-500">
+      Page {{ page }} / {{ totalPages || 1 }}
+    </div>
+
+    <div class="flex gap-2">
+
+      <button
+        (click)="prevPage()"
+        [disabled]="page === 1"
+        class="px-3 py-1 bg-slate-100 rounded-lg disabled:opacity-50"
+      >
+        Precedent
+      </button>
+
+      <button
+        (click)="nextPage()"
+        [disabled]="page === totalPages"
+        class="px-3 py-1 bg-slate-100 rounded-lg disabled:opacity-50"
+      >
+        Suivant
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div
+  *ngIf="showModal"
+  class="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4"
+>
+
+  <div class="bg-white w-full max-w-[560px] rounded-xl shadow-xl p-6 space-y-4">
+
+    <h2 class="text-xl font-bold text-slate-800">
+      {{ isEditMode ? 'Modifier Staff' : 'Ajouter Staff' }}
+    </h2>
+
+    <div class="grid grid-cols-2 gap-3">
+
+      <div>
+        <label class="text-xs text-slate-500">Prenom</label>
+        <input
+          [(ngModel)]="selectedStaff.firstName"
+          class="w-full border rounded-lg px-3 py-2"
+        />
+      </div>
+
+      <div>
+        <label class="text-xs text-slate-500">Nom</label>
+        <input
+          [(ngModel)]="selectedStaff.lastName"
+          class="w-full border rounded-lg px-3 py-2"
+        />
+      </div>
+
+      <div>
+        <label class="text-xs text-slate-500">Role</label>
+        <select
+          [(ngModel)]="selectedStaff.role"
+          class="w-full border rounded-lg px-3 py-2"
+        >
+          <option>Doctor</option>
+          <option>Nurse</option>
+          <option>Admin</option>
+          <option>Secretary</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="text-xs text-slate-500">User ID</label>
+        <input
+          [(ngModel)]="selectedStaff.userId"
+          type="number"
+          min="1"
+          class="w-full border rounded-lg px-3 py-2"
+        />
+      </div>
+
+      <div class="col-span-2">
+        <label class="text-xs text-slate-500">Specialite</label>
+        <input
+          [(ngModel)]="selectedStaff.specialty"
+          class="w-full border rounded-lg px-3 py-2"
+        />
+      </div>
+
+      <div>
+        <label class="text-xs text-slate-500">Telephone</label>
+        <input
+          [(ngModel)]="selectedStaff.phone"
+          class="w-full border rounded-lg px-3 py-2"
+        />
+      </div>
+
+      <div>
+        <label class="text-xs text-slate-500">Email</label>
+        <input
+          [(ngModel)]="selectedStaff.email"
+          type="email"
+          class="w-full border rounded-lg px-3 py-2"
+        />
+      </div>
+
+      <div class="col-span-2">
+        <label class="text-xs text-slate-500">Statut</label>
+        <select
+          [(ngModel)]="selectedStaff.status"
+          class="w-full border rounded-lg px-3 py-2"
+        >
+          <option>Active</option>
+          <option>Inactive</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div *ngIf="modalErrorMessage" class="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+      {{ modalErrorMessage }}
+    </div>
+
+    <div class="flex justify-end gap-2 pt-4">
+
+      <button
+        (click)="closeModal()"
+        [disabled]="isSaving"
+        class="px-4 py-2 bg-slate-100 rounded-lg disabled:opacity-50"
+      >
+        Annuler
+      </button>
+
+      <button
+        (click)="saveStaff()"
+        [disabled]="isSaving"
+        class="px-4 py-2 bg-sky-600 text-white rounded-lg disabled:opacity-50"
+      >
+        {{ isSaving ? 'Sauvegarde...' : 'Enregistrer' }}
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- DELETE CONFIRM MODAL -->
+<div
+  *ngIf="showDeleteConfirm"
+  class="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+>
+  <div class="bg-white w-full max-w-sm rounded-xl shadow-xl ring-1 ring-slate-200 p-6 space-y-4">
+    <div>
+      <h2 class="text-lg font-bold text-slate-900">Confirmer la suppression</h2>
+      <p class="text-sm text-slate-500 mt-1">
+        Voulez-vous vraiment supprimer
+        <span class="font-semibold text-slate-700">
+          {{ staffToDelete?.firstName }} {{ staffToDelete?.lastName }}
+        </span>
+        ?
+      </p>
+    </div>
+
+    <div class="flex justify-end gap-2 pt-2">
+      <button
+        (click)="cancelDelete()"
+        [disabled]="deletingId !== null"
+        class="px-3 py-2 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 disabled:opacity-50"
+      >
+        Annuler
+      </button>
+
+      <button
+        (click)="confirmDeleteStaff()"
+        [disabled]="deletingId !== null"
+        class="px-3 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:opacity-50"
+      >
+        {{ deletingId !== null ? 'Suppression...' : 'Supprimer' }}
+      </button>
+    </div>
+  </div>
+</div>

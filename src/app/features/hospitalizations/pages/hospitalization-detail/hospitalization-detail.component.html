@@ -1,0 +1,145 @@
+<div class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50">
+  <!-- Loading State -->
+  <div *ngIf="loading" class="flex items-center justify-center h-screen">
+    <div class="flex flex-col items-center gap-4">
+      <div class="animate-spin rounded-full h-12 w-12 border-4 border-sky-200 border-t-sky-600"></div>
+      <p class="text-slate-600 font-medium">Chargement de l'hospitalisation...</p>
+    </div>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !loading" class="p-6">
+    <div class="max-w-4xl mx-auto bg-red-50 border border-red-200 rounded-xl p-8 text-center">
+      <svg class="mx-auto h-12 w-12 text-red-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4v.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+      </svg>
+      <h1 class="text-2xl font-bold text-red-900">Erreur</h1>
+      <p class="text-red-700 mt-2">{{ error }}</p>
+      <button (click)="goBack()" class="mt-6 px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition">
+        Retour à la liste
+      </button>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div *ngIf="hospitalization && !loading && !error" class="p-6 space-y-6">
+    <div class="max-w-7xl mx-auto">
+      <!-- Header -->
+      <div class="bg-white rounded-xl shadow-lg p-8 border border-slate-200">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-4 mb-3">
+              <h1 class="text-4xl font-bold text-slate-900">HOSP-{{ hospitalization.id }}</h1>
+              <app-hospitalization-status-badge [status]="hospitalization.status" />
+            </div>
+            <p class="text-lg text-slate-600">
+              <span class="font-semibold">Patient:</span> {{ hospitalization.patientName }}
+            </p>
+            <p class="text-sm text-slate-500 mt-1">
+              Chambre {{ hospitalization.roomNumber }}
+            </p>
+          </div>
+          <div class="flex gap-3 flex-wrap lg:flex-nowrap">
+            <button (click)="goBack()" class="flex-1 lg:flex-none px-6 py-3 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition font-medium">
+              ← Retour
+            </button>
+            <button (click)="goToEdit()" class="flex-1 lg:flex-none px-6 py-3 bg-sky-600 text-white rounded-lg hover:bg-sky-700 transition font-medium">
+              ✏️ Modifier
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info Générales -->
+      <div class="bg-white rounded-xl shadow-lg p-8 border border-slate-200">
+        <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+          <span class="w-8 h-8 bg-sky-100 rounded-lg flex items-center justify-center">📋</span>
+          Informations Générales
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-6 border border-blue-200">
+            <p class="text-xs font-semibold uppercase tracking-wide text-blue-600 mb-2">Date d'entrée</p>
+            <p class="text-2xl font-bold text-blue-900">{{ formatDate(hospitalization.admissionDate) }}</p>
+          </div>
+          <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-6 border border-green-200">
+            <p class="text-xs font-semibold uppercase tracking-wide text-green-600 mb-2">Date de sortie</p>
+            <p class="text-2xl font-bold text-green-900">{{ formatDate(hospitalization.dischargeDate) || '-' }}</p>
+          </div>
+          <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg p-6 border border-purple-200">
+            <p class="text-xs font-semibold uppercase tracking-wide text-purple-600 mb-2">Durée du séjour</p>
+            <p class="text-2xl font-bold text-purple-900">{{ stayDuration }} jour(s)</p>
+          </div>
+          <div class="bg-gradient-to-br from-amber-50 to-amber-100 rounded-lg p-6 border border-amber-200">
+            <p class="text-xs font-semibold uppercase tracking-wide text-amber-600 mb-2">Chambre</p>
+            <p class="text-2xl font-bold text-amber-900">{{ hospitalization.roomNumber }}</p>
+          </div>
+          <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg p-6 border border-orange-200">
+            <p class="text-xs font-semibold uppercase tracking-wide text-orange-600 mb-2">Assurance</p>
+            <p class="text-lg font-bold text-orange-900">{{ hospitalization.insurance || 'Non renseignée' }}</p>
+          </div>
+          <div class="bg-gradient-to-br from-red-50 to-red-100 rounded-lg p-6 border border-red-200">
+            <p class="text-xs font-semibold uppercase tracking-wide text-red-600 mb-2">Médecin traitant</p>
+            <p class="text-lg font-bold text-red-900">{{ hospitalization.treatingDoctor || 'Non renseigné' }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jours de Soin -->
+      <div class="bg-white rounded-xl shadow-lg p-8 border border-slate-200">
+        <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+          <span class="w-8 h-8 bg-emerald-100 rounded-lg flex items-center justify-center">🏥</span>
+          Jours de Soin Spécialisé
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-gradient-to-br from-indigo-50 to-indigo-100 rounded-lg p-6 border border-indigo-200">
+            <div class="flex items-center justify-between mb-3">
+              <p class="text-sm font-semibold uppercase tracking-wide text-indigo-600">Soins Intensifs</p>
+              <span class="text-3xl">🚑</span>
+            </div>
+            <p class="text-4xl font-bold text-indigo-900">{{ hospitalization.intensiveCareDays || 0 }}</p>
+            <p class="text-xs text-indigo-700 mt-2">jour(s)</p>
+          </div>
+          <div class="bg-gradient-to-br from-rose-50 to-rose-100 rounded-lg p-6 border border-rose-200">
+            <div class="flex items-center justify-between mb-3">
+              <p class="text-sm font-semibold uppercase tracking-wide text-rose-600">Réanimation</p>
+              <span class="text-3xl">💉</span>
+            </div>
+            <p class="text-4xl font-bold text-rose-900">{{ hospitalization.reanimationDays || 0 }}</p>
+            <p class="text-xs text-rose-700 mt-2">jour(s)</p>
+          </div>
+          <div class="bg-gradient-to-br from-cyan-50 to-cyan-100 rounded-lg p-6 border border-cyan-200">
+            <div class="flex items-center justify-between mb-3">
+              <p class="text-sm font-semibold uppercase tracking-wide text-cyan-600">Couveuse</p>
+              <span class="text-3xl">👶</span>
+            </div>
+            <p class="text-4xl font-bold text-cyan-900">{{ hospitalization.incubatorDays || 0 }}</p>
+            <p class="text-xs text-cyan-700 mt-2">jour(s)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Observations -->
+      <div class="bg-white rounded-xl shadow-lg p-8 border border-slate-200">
+        <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+          <span class="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center">📝</span>
+          Observations Médicales
+        </h2>
+        <div class="bg-slate-50 rounded-lg p-6 border border-slate-200">
+          <p class="text-slate-700 leading-7 whitespace-pre-wrap">
+            {{ hospitalization.observations || '— Aucune observation enregistrée —' }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Liste des Actes -->
+      <div>
+        <app-hospitalization-acts-table [acts]="hospitalization.acts" />
+      </div>
+
+      <!-- Facturation -->
+      <div>
+        <app-hospitalization-billing-card [billing]="hospitalization.billing" />
+      </div>
+    </div>
+  </div>
+</div>

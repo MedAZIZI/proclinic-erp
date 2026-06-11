@@ -1,0 +1,77 @@
+[
+  {
+    "id": 1,
+    "name": "Médecin",
+    "status": "Active"
+  },
+  {
+    "id": 2,
+    "name": "Ingénieur",
+    "status": "Active"
+  },
+  {
+    "id": 3,
+    "name": "Enseignant",
+    "status": "Active"
+  },
+  {
+    "id": 4,
+    "name": "Avocat",
+    "status": "Active"
+  },
+  {
+    "id": 5,
+    "name": "Comptable",
+    "status": "Active"
+  },
+  {
+    "id": 6,
+    "name": "Architecte",
+    "status": "Active"
+  },
+  {
+    "id": 7,
+    "name": "Pharmacien",
+    "status": "Active"
+  },
+  {
+    "id": 8,
+    "name": "Infirmier",
+    "status": "Active"
+  },
+  {
+    "id": 9,
+    "name": "Étudiant",
+    "status": "Active"
+  },
+  {
+    "id": 10,
+    "name": "Sans emploi",
+    "status": "Inactive"
+  },
+  {
+    "id": 11,
+    "name": "Chef d’entreprise",
+    "status": "Active"
+  },
+  {
+    "id": 12,
+    "name": "Commercial",
+    "status": "Active"
+  },
+  {
+    "id": 13,
+    "name": "Technicien",
+    "status": "Active"
+  },
+  {
+    "id": 14,
+    "name": "Agriculteur",
+    "status": "Active"
+  },
+  {
+    "id": 15,
+    "name": "Artisan",
+    "status": "Active"
+  }
+]

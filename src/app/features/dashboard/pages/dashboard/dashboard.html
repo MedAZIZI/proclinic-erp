@@ -1,0 +1,115 @@
+<div class="space-y-8">
+
+  <!-- HEADER -->
+  <section class="rounded-3xl bg-white p-8 shadow-sm">
+    <p class="text-sm font-medium text-sky-600">Tableau de bord</p>
+    <h1 class="text-3xl font-semibold">Bienvenue sur ProClinic</h1>
+    <p class="text-sm text-gray-500 mt-2">
+      Sélectionnez votre rôle pour accéder à votre tableau de bord personnalisé.
+    </p>
+
+    <div class="flex flex-wrap gap-3 mt-6">
+      @for (role of roles; track role.id) {
+        <button
+          (click)="setRole(role.id)"
+          class="px-4 py-2 rounded-lg text-sm font-medium transition"
+          [class.bg-sky-600]="selectedRole() === role.id"
+          [class.text-white]="selectedRole() === role.id"
+          [class.bg-slate-100]="selectedRole() !== role.id"
+        >
+          {{ role.name }} {{ role.label }}
+        </button>
+      }
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  @if (selectedRole() === 'admin') {
+
+    <section class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+      @for (s of currentData().stats; track s.label) {
+        <div class="bg-white p-6 rounded-2xl shadow">
+          <div class="text-2xl">{{ s.icon }}</div>
+          <div class="text-2xl font-bold">{{ s.value }}</div>
+          <div class="text-sm text-gray-500">{{ s.label }}</div>
+        </div>
+      }
+    </section>
+
+    <section class="grid lg:grid-cols-2 gap-4">
+      <div class="bg-white p-6 rounded-2xl">
+        <h2 class="font-bold mb-4">Activité récente</h2>
+
+        @for (a of currentData().recentActivity; track a.patient) {
+          <div class="flex justify-between border-b py-2">
+            <div>
+              <p class="font-medium">{{ a.patient }}</p>
+              <p class="text-sm text-gray-500">{{ a.type }}</p>
+            </div>
+            <span>{{ a.time }}</span>
+          </div>
+        }
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl">
+        <h2 class="font-bold mb-4">Alertes</h2>
+
+        @for (a of currentData().alerts; track a.message) {
+          <div class="border-b py-2">
+            <p class="text-sm font-medium">{{ a.message }}</p>
+            <p class="text-xs text-gray-400">il y a {{ a.time }}</p>
+          </div>
+        }
+      </div>
+    </section>
+
+  }
+
+  <!-- DOCTOR -->
+  @if (selectedRole() === 'doctor') {
+    <section class="bg-white p-6 rounded-2xl">
+      <h2 class="font-bold mb-4">Patients</h2>
+
+      @for (p of currentData().patients; track p.name) {
+        <div class="flex justify-between border-b py-3">
+          <div>
+            <p class="font-bold">{{ p.name }}</p>
+            <p class="text-sm text-gray-500">{{ p.condition }}</p>
+          </div>
+          <span>{{ p.nextVisit }}</span>
+        </div>
+      }
+    </section>
+  }
+
+  <!-- SECRETARY -->
+  @if (selectedRole() === 'secretary') {
+    <section class="bg-white p-6 rounded-2xl">
+      @for (a of currentData().admissions; track a.patient) {
+        <div class="flex justify-between border-b py-3">
+          <div>
+            <p class="font-bold">{{ a.patient }}</p>
+            <p class="text-sm text-gray-500">{{ a.room }} - {{ a.doctor }}</p>
+          </div>
+          <span>{{ a.time }}</span>
+        </div>
+      }
+    </section>
+  }
+
+  <!-- ACCOUNTANT -->
+  @if (selectedRole() === 'accountant') {
+    <section class="bg-white p-6 rounded-2xl">
+      @for (i of currentData().invoices; track i.number) {
+        <div class="flex justify-between border-b py-3">
+          <div>
+            <p class="font-bold">{{ i.patient }}</p>
+            <p class="text-sm text-gray-500">{{ i.number }}</p>
+          </div>
+          <span>{{ i.amount }}</span>
+        </div>
+      }
+    </section>
+  }
+
+</div>

@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "name": "Urgences",
+    "description": "Prise en charge des urgences médicales",
+    "status": "Active"
+  },
+  {
+    "id": 2,
+    "name": "Radiologie",
+    "description": "Imagerie médicale et scanner",
+    "status": "Active"
+  },
+  {
+    "id": 3,
+    "name": "Pédiatrie",
+    "description": "Soins médicaux pour enfants",
+    "status": "Active"
+  },
+  {
+    "id": 4,
+    "name": "Cardiologie",
+    "description": "Diagnostic et suivi cardiaque",
+    "status": "Active"
+  },
+  {
+    "id": 5,
+    "name": "Dermatologie",
+    "description": "Traitement des maladies de la peau",
+    "status": "Inactive"
+  },
+  {
+    "id": 6,
+    "name": "Neurologie",
+    "description": "Consultations neurologiques",
+    "status": "Active"
+  },
+  {
+    "id": 7,
+    "name": "Orthopédie",
+    "description": "Traumatologie et chirurgie osseuse",
+    "status": "Active"
+  },
+  {
+    "id": 8,
+    "name": "Maternité",
+    "description": "Suivi grossesse et accouchement",
+    "status": "Active"
+  },
+  {
+    "id": 9,
+    "name": "Réanimation",
+    "description": "Soins intensifs et surveillance",
+    "status": "Active"
+  },
+  {
+    "id": 10,
+    "name": "Oncologie",
+    "description": "Traitement des cancers",
+    "status": "Inactive"
+  },
+  {
+    "id": 11,
+    "name": "Ophtalmologie",
+    "description": "Soins des yeux et vision",
+    "status": "Active"
+  },
+  {
+    "id": 12,
+    "name": "ORL",
+    "description": "Oreille, nez et gorge",
+    "status": "Active"
+  },
+  {
+    "id": 13,
+    "name": "Urologie",
+    "description": "Traitement des troubles urinaires",
+    "status": "Active"
+  },
+  {
+    "id": 14,
+    "name": "Gastro-entérologie",
+    "description": "Traitement digestif",
+    "status": "Active"
+  },
+  {
+    "id": 15,
+    "name": "Laboratoire",
+    "description": "Analyses biologiques",
+    "status": "Active"
+  },
+  {
+    "id": 16,
+    "name": "Kinésithérapie",
+    "description": "Rééducation fonctionnelle",
+    "status": "Inactive"
+  },
+  {
+    "id": 17,
+    "name": "Psychiatrie",
+    "description": "Santé mentale et suivi psychologique",
+    "status": "Active"
+  },
+  {
+    "id": 18,
+    "name": "Médecine générale",
+    "description": "Consultations générales",
+    "status": "Active"
+  },
+  {
+    "id": 19,
+    "name": "Dialyse",
+    "description": "Traitement insuffisance rénale",
+    "status": "Active"
+  },
+  {
+    "id": 20,
+    "name": "Chirurgie générale",
+    "description": "Bloc opératoire et chirurgie",
+    "status": "Active"
+  }
+]

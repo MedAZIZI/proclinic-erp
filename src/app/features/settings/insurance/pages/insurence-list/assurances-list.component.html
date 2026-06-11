@@ -1,0 +1,179 @@
+<div class="space-y-6">
+  <!-- HEADER -->
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-2xl font-bold text-slate-900">Assurances</h1>
+      <p class="text-sm text-slate-500">Gestion des assurances partenaires</p>
+    </div>
+
+    <button
+      (click)="openCreateModal()"
+      class="px-4 py-2 bg-sky-600 text-white rounded-lg hover:bg-sky-700"
+    >
+      + Ajouter
+    </button>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="grid grid-cols-1 md:grid-cols-[1fr_220px] gap-3">
+    <input
+      [(ngModel)]="search"
+      placeholder="Rechercher assurance..."
+      class="w-full border px-4 py-2 rounded-lg focus:ring-2 focus:ring-sky-500"
+    />
+
+    <select
+      [(ngModel)]="statusFilter"
+      class="w-full border px-4 py-2 rounded-lg focus:ring-2 focus:ring-sky-500"
+    >
+      <option value="">Tous les statuts</option>
+      <option value="ACTIVE">Active</option>
+      <option value="INACTIVE">Inactive</option>
+    </select>
+  </div>
+
+  <div *ngIf="message" class="rounded-lg bg-green-50 px-4 py-3 text-sm text-green-700">
+    {{ message }}
+  </div>
+
+  <div *ngIf="error" class="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+    {{ error }}
+  </div>
+
+  <!-- TABLE -->
+  <div class="bg-white rounded-xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
+    <table class="w-full text-sm">
+      <thead class="bg-slate-100 text-left">
+        <tr>
+          <th class="p-3">Nom</th>
+          <th class="p-3">Matricule</th>
+          <th class="p-3">Affiliation</th>
+          <th class="p-3">Type</th>
+          <th class="p-3">Statut</th>
+          <th class="p-3 text-right">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngIf="loading">
+          <td colspan="6" class="p-6 text-center text-slate-500">Chargement des assurances...</td>
+        </tr>
+
+        <tr *ngFor="let a of paginated" class="border-b hover:bg-slate-50 transition">
+          <td class="p-3 font-medium">{{ a.name }}</td>
+          <td class="p-3 text-slate-600">{{ a.matricule }}</td>
+          <td class="p-3 text-slate-600">{{ a.affiliation }}</td>
+
+          <td class="p-3">
+            <span class="px-2 py-1 rounded-full text-xs bg-slate-100">
+              {{ getTypeLabel(a.type) }}
+            </span>
+          </td>
+
+          <td class="p-3">
+            <span
+              class="px-2 py-1 rounded-full text-xs"
+              [ngClass]="
+                a.status === 'ACTIVE' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
+              "
+            >
+              {{ getStatusLabel(a.status) }}
+            </span>
+          </td>
+
+          <!-- ACTIONS -->
+          <td class="p-3">
+            <div class="flex justify-end gap-2">
+              <button
+                (click)="openEditModal(a)"
+                title="Modifier"
+                class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-sky-600 bg-white hover:bg-sky-50 hover:border-sky-200 hover:text-sky-700 transition-all duration-200 shadow-sm hover:shadow-md text-xs font-medium"
+              >
+                ✏️ <span>Modifier</span>
+              </button>
+
+              <button
+                (click)="delete(a.id)"
+                [disabled]="a.status === 'INACTIVE'"
+                title="Desactiver"
+                class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-red-600 bg-white hover:bg-red-50 hover:border-red-200 hover:text-red-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 shadow-sm hover:shadow-md text-xs font-medium"
+              >
+                🚫 <span>Désactiver</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+
+        <tr *ngIf="!loading && paginated.length === 0">
+          <td colspan="6" class="p-6 text-center text-slate-500">Aucune assurance trouvee.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PAGINATION -->
+  <div class="flex justify-center items-center gap-2">
+    <button (click)="prev()" class="px-3 py-1 bg-slate-200 rounded">Prev</button>
+
+    <button
+      *ngFor="let p of [].constructor(totalPages); let i = index"
+      (click)="goTo(i + 1)"
+      class="px-3 py-1 rounded"
+      [ngClass]="page === i + 1 ? 'bg-sky-600 text-white' : 'bg-slate-200'"
+    >
+      {{ i + 1 }}
+    </button>
+
+    <button (click)="next()" class="px-3 py-1 bg-slate-200 rounded">Next</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div *ngIf="showModal" class="fixed inset-0 bg-black/40 flex items-center justify-center">
+  <div class="bg-white w-[500px] rounded-xl p-6 space-y-4">
+    <h2 class="text-xl font-bold">
+      {{ editMode ? 'Modifier Assurance' : 'Ajouter Assurance' }}
+    </h2>
+
+    <input
+      [(ngModel)]="selectedAssurance!.name"
+      placeholder="Nom"
+      class="w-full border p-2 rounded-lg"
+    />
+
+    <input
+      [(ngModel)]="selectedAssurance!.matricule"
+      placeholder="Matricule"
+      class="w-full border p-2 rounded-lg"
+    />
+
+    <input
+      [(ngModel)]="selectedAssurance!.affiliation"
+      placeholder="Affiliation"
+      class="w-full border p-2 rounded-lg"
+    />
+
+    <select [(ngModel)]="selectedAssurance!.type" class="w-full border p-2 rounded-lg">
+      <option value="PUBLIC">Public</option>
+      <option value="PRIVE">Prive</option>
+      <option value="MUTUELLE">Mutuelle</option>
+    </select>
+
+    <select [(ngModel)]="selectedAssurance!.status" class="w-full border p-2 rounded-lg">
+      <option value="ACTIVE">Active</option>
+      <option value="INACTIVE">Inactive</option>
+    </select>
+
+    <div class="flex justify-end gap-2 pt-2">
+      <button (click)="closeModal()" class="px-4 py-2 bg-slate-200 rounded-lg">Annuler</button>
+
+      <button
+        (click)="save()"
+        [disabled]="saving"
+        class="px-4 py-2 bg-sky-600 text-white rounded-lg disabled:opacity-60"
+      >
+        {{ saving ? 'Sauvegarde...' : 'Sauvegarder' }}
+      </button>
+    </div>
+  </div>
+</div>

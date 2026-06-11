@@ -1,0 +1,76 @@
+[
+  {
+    "id": 1001,
+    "patientId": 1,
+    "patientName": "Moreau Sofia",
+    "admissionDate": "2026-05-12",
+    "dischargeDate": "2026-05-18",
+    "roomNumber": "A-204",
+    "intensiveCareDays": 1,
+    "reanimationDays": 0,
+    "incubatorDays": 0,
+    "status": "Sortie",
+    "insurance": "CNSS",
+    "treatingDoctor": "Dr. Martin Dupuis",
+    "observations": "Surveillance post-operatoire favorable.",
+    "acts": [
+      { "id": 1, "actName": "Journee hospitalisation", "amoCode": "HOS-01", "quotation": 900, "quantity": 6, "total": 5400 },
+      { "id": 2, "actName": "Surveillance soins intensifs", "amoCode": "REA-12", "quotation": 1400, "quantity": 1, "total": 1400 }
+    ],
+    "billing": {
+      "hospitalizationAmount": 6800,
+      "insuranceAmount": 4300,
+      "patientAmount": 2100,
+      "additionalAmount": 400
+    }
+  },
+  {
+    "id": 1002,
+    "patientId": 2,
+    "patientName": "Dubois Lucas",
+    "admissionDate": "2026-05-21",
+    "dischargeDate": "",
+    "roomNumber": "B-118",
+    "intensiveCareDays": 2,
+    "reanimationDays": 1,
+    "incubatorDays": 0,
+    "status": "En cours",
+    "insurance": "CNOPS",
+    "treatingDoctor": "Dr. Sophie Laurent",
+    "observations": "Evolution stable, bilan quotidien maintenu.",
+    "acts": [
+      { "id": 1, "actName": "Journee hospitalisation", "amoCode": "HOS-01", "quotation": 900, "quantity": 5, "total": 4500 },
+      { "id": 2, "actName": "Reanimation", "amoCode": "REA-20", "quotation": 2200, "quantity": 1, "total": 2200 }
+    ],
+    "billing": {
+      "hospitalizationAmount": 6700,
+      "insuranceAmount": 5200,
+      "patientAmount": 1200,
+      "additionalAmount": 300
+    }
+  },
+  {
+    "id": 1003,
+    "patientId": 1,
+    "patientName": "Moreau Sofia",
+    "admissionDate": "2026-06-03",
+    "dischargeDate": "",
+    "roomNumber": "C-302",
+    "intensiveCareDays": 0,
+    "reanimationDays": 0,
+    "incubatorDays": 0,
+    "status": "Planifiee",
+    "insurance": "CNSS",
+    "treatingDoctor": "Dr. Martin Dupuis",
+    "observations": "Admission programmee pour bilan complet.",
+    "acts": [
+      { "id": 1, "actName": "Bilan admission", "amoCode": "ADM-07", "quotation": 650, "quantity": 1, "total": 650 }
+    ],
+    "billing": {
+      "hospitalizationAmount": 650,
+      "insuranceAmount": 400,
+      "patientAmount": 250,
+      "additionalAmount": 0
+    }
+  }
+]

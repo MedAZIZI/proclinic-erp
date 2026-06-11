@@ -1,0 +1,272 @@
+<div class="space-y-6">
+  <!-- HEADER -->
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-3xl font-bold text-slate-900">Services</h1>
+
+      <p class="text-sm text-slate-500 mt-1">Gestion des services de la clinique</p>
+    </div>
+
+    <button
+      (click)="openCreateModal()"
+      class="flex items-center gap-2 px-4 py-2 bg-sky-600 text-white rounded-xl hover:bg-sky-700 transition shadow-sm"
+    >
+      <span>＋</span>
+      Ajouter
+    </button>
+  </div>
+
+  <!-- CARD -->
+  <div class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-200 overflow-hidden">
+    <!-- TOP BAR -->
+    <div class="p-4 border-b bg-slate-50 flex items-center justify-between">
+      <input
+        type="text"
+        placeholder="Rechercher un service..."
+        [(ngModel)]="search"
+        class="w-80 px-4 py-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500"
+      />
+
+      <div class="text-sm text-slate-500">{{ filteredServices.length }} services</div>
+    </div>
+
+    <div
+      *ngIf="errorMessage"
+      class="mx-4 mt-4 flex items-center justify-between gap-3 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700"
+    >
+      <span>{{ errorMessage }}</span>
+      <button (click)="loadServices()" class="font-semibold hover:text-red-900">Reessayer</button>
+    </div>
+
+    <!-- TABLE -->
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="bg-slate-100 text-slate-700">
+          <tr>
+            <th class="px-6 py-4 text-left font-semibold">Nom</th>
+            <th class="px-6 py-4 text-left font-semibold">Description</th>
+            <th class="px-6 py-4 text-left font-semibold">Statut</th>
+            <th class="px-6 py-4 text-right font-semibold">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngIf="loading">
+            <td colspan="4" class="px-6 py-8 text-center text-slate-500">
+              Chargement des services...
+            </td>
+          </tr>
+
+          <tr
+            *ngFor="let service of paginatedServices"
+            class="border-t hover:bg-slate-50 transition"
+          >
+            <td class="px-6 py-4 font-medium text-slate-800">
+              {{ service.name }}
+            </td>
+
+            <td class="px-6 py-4 text-slate-600">
+              {{ service.description }}
+            </td>
+
+            <td class="px-6 py-4">
+              <span
+                class="px-3 py-1 rounded-full text-xs font-semibold"
+                [ngClass]="
+                  service.status === 'ACTIVE'
+                    ? 'bg-emerald-100 text-emerald-700'
+                    : 'bg-red-100 text-red-700'
+                "
+              >
+                {{ service.status }}
+              </span>
+            </td>
+
+            <!-- ACTIONS -->
+            <td class="px-6 py-4">
+  <div class="flex items-center justify-end gap-2">
+
+    <button
+      (click)="openEditModal(service)"
+      [disabled]="deletingId === service.id"
+      title="Modifier"
+      class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-amber-600 bg-white
+             hover:bg-amber-50 hover:border-amber-200 hover:text-amber-700
+             disabled:opacity-50 disabled:cursor-not-allowed
+             transition-all duration-200 shadow-sm hover:shadow-md text-xs font-medium"
+    >
+      ✏️ <span>Modifier</span>
+    </button>
+
+    <button
+      (click)="openDeleteConfirm(service)"
+      [disabled]="deletingId === service.id"
+      title="Supprimer"
+      class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-red-600 bg-white
+             hover:bg-red-50 hover:border-red-200 hover:text-red-700
+             disabled:opacity-50 disabled:cursor-not-allowed
+             transition-all duration-200 shadow-sm hover:shadow-md text-xs font-medium"
+    >
+      🗑️ <span>Supprimer</span>
+    </button>
+
+  </div>
+</td>
+          </tr>
+
+          <tr *ngIf="!loading && paginatedServices.length === 0">
+            <td colspan="4" class="px-6 py-8 text-center text-slate-500">Aucun service trouve.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="flex items-center justify-between px-6 py-4 border-t bg-slate-50">
+      <div class="text-sm text-slate-500">Page {{ page }} / {{ totalPages || 1 }}</div>
+
+      <div class="flex items-center gap-2">
+        <button
+          (click)="prevPage()"
+          [disabled]="page === 1"
+          class="px-4 py-2 rounded-lg border hover:bg-slate-100 disabled:opacity-50"
+        >
+          Précédent
+        </button>
+
+        <button
+          (click)="nextPage()"
+          [disabled]="page === totalPages"
+          class="px-4 py-2 rounded-lg border hover:bg-slate-100 disabled:opacity-50"
+        >
+          Suivant
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div
+  *ngIf="showModal"
+  class="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50"
+>
+  <div class="bg-white rounded-2xl shadow-xl w-full max-w-xl p-6">
+    <!-- HEADER -->
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900">
+          {{ isEditMode ? 'Modifier Service' : 'Ajouter Service' }}
+        </h2>
+
+        <p class="text-sm text-slate-500 mt-1">Gestion des services</p>
+      </div>
+
+      <button
+        (click)="closeModal()"
+        [disabled]="isSaving"
+        class="w-10 h-10 rounded-lg hover:bg-slate-100 flex items-center justify-center disabled:opacity-50"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- FORM -->
+    <div class="space-y-6">
+      <!-- NOM -->
+      <div class="relative border border-slate-300 rounded-xl px-4 pt-5 pb-2">
+        <label class="absolute -top-2 left-3 bg-white px-2 text-xs font-medium text-sky-600">
+          Nom du service
+        </label>
+
+        <input
+          [(ngModel)]="selectedService.name"
+          type="text"
+          class="w-full outline-none bg-transparent"
+        />
+      </div>
+
+      <!-- DESCRIPTION -->
+      <div class="relative border border-slate-300 rounded-xl px-4 pt-5 pb-2">
+        <label class="absolute -top-2 left-3 bg-white px-2 text-xs font-medium text-sky-600">
+          Description
+        </label>
+
+        <textarea
+          [(ngModel)]="selectedService.description"
+          rows="3"
+          class="w-full outline-none bg-transparent resize-none"
+        ></textarea>
+      </div>
+
+      <!-- STATUS -->
+      <div class="relative border border-slate-300 rounded-xl px-4 pt-5 pb-2">
+        <label class="absolute -top-2 left-3 bg-white px-2 text-xs font-medium text-sky-600">
+          Statut
+        </label>
+
+        <select [(ngModel)]="selectedService.status" class="w-full outline-none bg-transparent">
+          <option value="ACTIVE">ACTIF</option>
+          <option value="INACTIVE">INACTIF</option>
+        </select>
+      </div>
+    </div>
+
+    <div *ngIf="modalErrorMessage" class="mt-6 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+      {{ modalErrorMessage }}
+    </div>
+
+    <!-- FOOTER -->
+    <div class="flex justify-end gap-3 mt-8">
+      <button
+        (click)="closeModal()"
+        [disabled]="isSaving"
+        class="px-5 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 disabled:opacity-50 transition"
+      >
+        Annuler
+      </button>
+
+      <button
+        (click)="saveService()"
+        [disabled]="isSaving"
+        class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white disabled:opacity-50 transition"
+      >
+        {{ isSaving ? 'Sauvegarde...' : 'Enregistrer' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRM MODAL -->
+<div
+  *ngIf="showDeleteConfirm"
+  class="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+>
+  <div class="bg-white w-full max-w-sm rounded-xl shadow-xl ring-1 ring-slate-200 p-6 space-y-4">
+    <div>
+      <h2 class="text-lg font-bold text-slate-900">Confirmer la suppression</h2>
+      <p class="text-sm text-slate-500 mt-1">
+        Voulez-vous vraiment supprimer le service
+        <span class="font-semibold text-slate-700">{{ serviceToDelete?.name }}</span> ?
+      </p>
+    </div>
+
+    <div class="flex justify-end gap-2 pt-2">
+      <button
+        (click)="cancelDelete()"
+        [disabled]="deletingId !== null"
+        class="px-3 py-2 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 disabled:opacity-50"
+      >
+        Annuler
+      </button>
+
+      <button
+        (click)="confirmDeleteService()"
+        [disabled]="deletingId !== null"
+        class="px-3 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:opacity-50"
+      >
+        {{ deletingId !== null ? 'Suppression...' : 'Supprimer' }}
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,66 @@
+<div class="bg-white rounded-xl shadow-lg p-8 border border-slate-200">
+  <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+    <span class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">💰</span>
+    Facturation
+  </h2>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <!-- Montant Hospitalisation -->
+    <div class="bg-gradient-to-br from-slate-50 to-slate-100 rounded-lg p-6 border border-slate-200">
+      <div class="flex items-center justify-between mb-3">
+        <p class="text-sm font-semibold uppercase tracking-wide text-slate-600">Hospitalisation</p>
+        <span class="text-2xl">🏥</span>
+      </div>
+      <p class="text-3xl font-bold text-slate-900">{{ formatAmount(billing?.hospitalizationAmount) }}</p>
+    </div>
+
+    <!-- Mutuelle -->
+    <div class="bg-gradient-to-br from-sky-50 to-sky-100 rounded-lg p-6 border border-sky-200">
+      <div class="flex items-center justify-between mb-3">
+        <p class="text-sm font-semibold uppercase tracking-wide text-sky-600">Mutuelle</p>
+        <span class="text-2xl">🏢</span>
+      </div>
+      <p class="text-3xl font-bold text-sky-900">{{ formatAmount(billing?.insuranceAmount) }}</p>
+    </div>
+
+    <!-- Patient -->
+    <div class="bg-gradient-to-br from-amber-50 to-amber-100 rounded-lg p-6 border border-amber-200">
+      <div class="flex items-center justify-between mb-3">
+        <p class="text-sm font-semibold uppercase tracking-wide text-amber-600">Patient</p>
+        <span class="text-2xl">👤</span>
+      </div>
+      <p class="text-3xl font-bold text-amber-900">{{ formatAmount(billing?.patientAmount) }}</p>
+    </div>
+
+    <!-- Supplémentaire -->
+    <div class="bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-lg p-6 border border-emerald-200">
+      <div class="flex items-center justify-between mb-3">
+        <p class="text-sm font-semibold uppercase tracking-wide text-emerald-600">Supplémentaire</p>
+        <span class="text-2xl">➕</span>
+      </div>
+      <p class="text-3xl font-bold text-emerald-900">{{ formatAmount(billing?.additionalAmount) }}</p>
+    </div>
+  </div>
+
+  <!-- Résumé Total -->
+  <div class="mt-8 pt-8 border-t-2 border-slate-200">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-gradient-to-r from-blue-600 to-blue-700 rounded-lg p-6 text-white shadow-lg">
+        <p class="text-sm font-semibold uppercase tracking-wide text-blue-100 mb-2">Montant total</p>
+        <p class="text-4xl font-bold">
+          {{ formatAmount(getTotalBilling()) }}
+        </p>
+      </div>
+      <div class="flex items-center justify-between gap-4">
+        <div class="bg-emerald-50 rounded-lg p-6 border border-emerald-200 flex-1">
+          <p class="text-xs font-semibold uppercase tracking-wide text-emerald-600 mb-1">Pris en charge</p>
+          <p class="text-2xl font-bold text-emerald-900">{{ formatAmount(getInsuranceAndAdditional()) }}</p>
+        </div>
+        <div class="bg-amber-50 rounded-lg p-6 border border-amber-200 flex-1">
+          <p class="text-xs font-semibold uppercase tracking-wide text-amber-600 mb-1">Restant à charge</p>
+          <p class="text-2xl font-bold text-amber-900">{{ formatAmount(billing?.patientAmount) }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

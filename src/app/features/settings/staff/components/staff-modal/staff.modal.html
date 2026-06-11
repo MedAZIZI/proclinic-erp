@@ -1,0 +1,64 @@
+<div
+  *ngIf="showModal"
+  class="fixed inset-0 bg-black/40 flex items-center justify-center z-50"
+>
+
+  <div class="bg-white w-[520px] rounded-xl shadow-xl p-6 space-y-4">
+
+    <h2 class="text-xl font-bold">
+      {{ isEditMode ? 'Modifier Staff' : 'Ajouter Staff' }}
+    </h2>
+
+    <div class="grid grid-cols-2 gap-3">
+
+      <input [(ngModel)]="selectedStaff.firstName" placeholder="Prénom"
+        class="border p-2 rounded-lg" />
+
+      <input [(ngModel)]="selectedStaff.lastName" placeholder="Nom"
+        class="border p-2 rounded-lg" />
+
+      <select [(ngModel)]="selectedStaff.role" class="border p-2 rounded-lg col-span-2">
+        <option>Doctor</option>
+        <option>Nurse</option>
+        <option>Admin</option>
+        <option>Secretary</option>
+      </select>
+
+      <input [(ngModel)]="selectedStaff.specialty" placeholder="Spécialité"
+        class="border p-2 rounded-lg col-span-2" />
+
+      <input [(ngModel)]="selectedStaff.phone" placeholder="Téléphone"
+        class="border p-2 rounded-lg" />
+
+      <input [(ngModel)]="selectedStaff.email" placeholder="Email"
+        class="border p-2 rounded-lg" />
+
+      <select [(ngModel)]="selectedStaff.status" class="border p-2 rounded-lg">
+        <option>Active</option>
+        <option>Inactive</option>
+      </select>
+
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="flex justify-end gap-2 pt-4">
+
+      <button
+        (click)="closeModal()"
+        class="px-4 py-2 bg-slate-100 rounded-lg"
+      >
+        Annuler
+      </button>
+
+      <button
+        (click)="saveStaff()"
+        class="px-4 py-2 bg-sky-600 text-white rounded-lg"
+      >
+        Enregistrer
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
